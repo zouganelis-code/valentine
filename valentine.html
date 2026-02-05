@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #6a0dad, #b266ff);
+  overflow: hidden;
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: red;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  width: 420px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1, h2, p {
+  animation: textPop 0.6s ease;
+}
+
+@keyframes textPop {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #888;
+  color: white;
+  position: absolute;
+}
+
+img {
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 18px;
+  animation: fadeIn 0.8s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Στυλιανή 💕</h1>
+  <h2>Do you want to be my Valentine;</h2>
+  <div style="height:90px; position:relative;">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙃</button>
+  </div>
+</div>
+
+<script>
+const card = document.getElementById("card");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let noClicks = 0;
+
+// move NO button
+function moveNo() {
+  noBtn.style.left = Math.random() * 260 + "px";
+  noBtn.style.top = Math.random() * 60 + "px";
+}
+moveNo();
+
+noBtn.addEventListener("click", () => {
+  noClicks++;
+  moveNo();
+
+  if (noClicks === 10) {
+    card.innerHTML = `
+      <h2>Χαχα, σταμάτα να κάνεις αστείο 😹</h2>
+      <p>Αγάπη… σε ξέρω τι πλάκα που έχεις 😏</p>
+      <img src="https://cataas.com/cat/says/STOP">
+      <button onclick="location.reload()">Συνέχεια 😈</button>
+    `;
+  }
+
+  if (noClicks === 20) {
+    card.innerHTML = `
+      <h2>Εντάξει... δεν με θες πια 😿</h2>
+      <img src="https://cataas.com/cat/says/SAD">
+    `;
+  }
+});
+
+yesBtn.addEventListener("click", () => {
+  card.innerHTML = `
+    <h2>Στυλιανή 💖</h2>
+    <p>Είσαι το πιο γλυκό κοριτσάκι όλου του κόσμου.</p>
+    <p>Είμαι απίστευτα χαρούμενος και ευγνώμων που είσαι η γυναίκα της ζωής μου!! 💍💖</p>
+    <img src="https://cataas.com/cat/says/I%20LOVE%20YOU">
+  `;
+});
+
+// hearts generator
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
